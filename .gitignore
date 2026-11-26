@@ -1,0 +1,37 @@
+# --- Never commit: firewall configs and secrets ---
+*.xml
+!docs/**/*.drawio.xml
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+*secret*
+*password*
+
+# --- Never commit: VM and install media ---
+*.iso
+*.iso.gz
+*.img
+*.vmdk
+*.vmx
+*.vmxf
+*.vmsd
+*.vmsn
+*.vmem
+*.nvram
+*.lck/
+
+# --- Large / raw captures (commit only small sanitized samples) ---
+*.pcap
+*.pcapng
+!evidence/**/sample-*.pcap
+
+# --- OS / editor clutter ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+__pycache__/

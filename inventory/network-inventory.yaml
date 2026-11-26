@@ -1,0 +1,62 @@
+# Network inventory - Network Segmentation and Defense Validation Lab
+# Zones and addressing.
+# Rule: VMware VMnet number = third octet = zone number.
+
+domain: lab.internal
+
+zones:
+  - name: WAN
+    vmnet: VMnet8
+    vmnet_type: nat
+    subnet: 192.168.200.0/24
+    gateway: 192.168.200.2        # VMware NAT gateway
+    fw01_interface: em0
+    fw01_address: dhcp            # observed 192.168.200.144
+    status: built
+
+  - name: LAN
+    vmnet: VMnet10
+    vmnet_type: host-only
+    host_adapter: false
+    vmware_dhcp: false
+    subnet: 10.10.10.0/24
+    fw01_interface: em1
+    fw01_address: 10.10.10.1
+    dhcp_pool: [10.10.10.100, 10.10.10.199]
+    dhcp_backend: kea
+    status: built
+
+  - name: DMZ
+    vmnet: VMnet20
+    vmnet_type: host-only
+    host_adapter: false
+    vmware_dhcp: false
+    subnet: 10.10.20.0/24
+    fw01_address: 10.10.20.1
+    dhcp_pool: none
+    status: planned               # Phase 3
+
+  - name: MGMT
+    vmnet: VMnet30
+    subnet: 10.10.30.0/24
+    fw01_address: 10.10.30.1
+    dhcp_pool: [10.10.30.100, 10.10.30.199]
+    status: planned               # Phase 3
+
+  - name: ATTACK
+    vmnet: VMnet40
+    subnet: 10.10.40.0/24
+    fw01_address: 10.10.40.1
+    dhcp_pool: none
+    status: planned               # Phase 4
+
+  - name: MONITOR
+    vmnet: VMnet50
+    subnet: 10.10.50.0/24
+    fw01_address: 10.10.50.1
+    dhcp_pool: none
+    status: planned               # Phase 5
+
+outside_lab:                      # always blocked from lab zones (alias NET_OUTSIDE_LAB)
+  - 192.168.0.0/16
+  - 172.16.0.0/12

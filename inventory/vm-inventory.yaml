@@ -1,0 +1,41 @@
+# VM inventory - Network Segmentation and Defense Validation Lab
+# Virtual disks, ISOs and snapshots are not stored in this repository.
+
+vms:
+  - name: fw01
+    role: pfSense firewall / router
+    os: pfSense CE 2.9.2-RELEASE (FreeBSD based)
+    vcpu: 2
+    memory_gb: 2
+    disk: 32 GB SCSI, ZFS stripe
+    nics:
+      - { adapter: 1, network: VMnet8,  role: WAN, os_name: em0, mac: "00:50:56:3B:8F:6A" }
+      - { adapter: 2, network: VMnet10, role: LAN, os_name: em1, mac: "00:50:56:36:FA:79" }
+    removed_devices: [usb_controller, sound_card]
+    status: built
+
+  - name: ubuntu01
+    role: Administrative workstation, runs the regression suite
+    os: Ubuntu Desktop (full clone)
+    vcpu: 2
+    memory_gb: 4
+    nics:
+      - { network: VMnet10, os_name: ens33, mac: "00:0c:29:2f:42:d9", address: 10.10.10.20, assignment: dhcp-reservation }
+    shared_folders: disabled
+    time_source: 10.10.10.1 (chrony)
+    status: built
+
+  - name: windows01
+    role: Windows workstation
+    os: Windows (full clone)
+    nics:
+      - { network: VMnet10, assignment: dhcp }
+    shared_folders: disabled
+    status: built
+
+  - name: web01
+    role: DMZ web server
+    os: Ubuntu Server LTS
+    nics:
+      - { network: VMnet20, address: 10.10.20.10, assignment: static }
+    status: planned   # Phase 3
